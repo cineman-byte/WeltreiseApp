@@ -321,19 +321,22 @@ class _HomePageState extends State<HomePage> {
           itemCount: gefiltert.length,
           itemBuilder: (_, i) {
             final o = gefiltert[i];
-            return ListTile(
-              leading: Icon(o.kategorie.icon, color: o.besucht ? Colors.green : (o.geplant ? Colors.orange : Colors.grey)),
-              title: Text(o.name),
-              subtitle: Text(o.kategorie.label),
-              onTap: () => setSt(() => toggleStatus(o)),
-              trailing: IconButton(icon: const Icon(Icons.delete, size: 20), onPressed: () {
-                              setState(() => orte.remove(o));
-              speichern();
+              return ListTile(
+                  leading: Icon(o.kategorie.icon, color: o.besucht ? Colors.green : (o.geplant ? Colors.orange : Colors.grey)),
+                  title: Text(o.name),
+                  subtitle: Text(o.kategorie.label),
+                  onTap: () => setSt(() => toggleStatus(o)),
+                  trailing: IconButton(
+                    icon: const Icon(Icons.delete, size: 20),
+                    onPressed: () {
+                      setState(() => orte.remove(o));
+                      speichern();
+                    },
+                  ),
+                );
               },
-              }),
-            );
-          }));
-      ]);
-    });
+            )),
+          ]);
+        });
   }
 }
