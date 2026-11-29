@@ -269,7 +269,7 @@ class _HomePageState extends State<HomePage> {
       Expanded(child: FlutterMap(
         options: const MapOptions(initialCenter: LatLng(20, 10), initialZoom: 2.0),
         children: [
-          TileLayer(url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+          TileLayer(urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
             userAgentPackageName: 'com.weltreisen.app'),
           MarkerLayer(markers: [...besuchtMarker, ...geplantMarker]),
         ],
@@ -327,7 +327,9 @@ class _HomePageState extends State<HomePage> {
               subtitle: Text(o.kategorie.label),
               onTap: () => setSt(() => toggleStatus(o)),
               trailing: IconButton(icon: const Icon(Icons.delete, size: 20), onPressed: () {
-                setState(() => orte.remove(o)); speichern(); setSt(() {});
+                              setState(() => orte.remove(o));
+              speichern();
+              },
               }),
             );
           }));
